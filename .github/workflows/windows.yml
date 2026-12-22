@@ -1,0 +1,26 @@
+
+name: Windows Runner
+
+on:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 30
+
+    steps:
+      - name: Show Windows Information
+        run: |
+          systeminfo
+          Get-ComputerInfo |
+            Select-Object WindowsProductName,
+            WindowsVersion,
+            TotalPhysicalMemory
+        shell: powershell
+
+      - name: Test PowerShell
+        run: |
+          Write-Host "Windows Runner is working!"
+          Get-Location
+        shell: powershell
